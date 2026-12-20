@@ -1,4 +1,4 @@
-const CACHE='pdd-rpg-035';const ASSETS=['./','./index.html','./import.js','./game.js','./update.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const CACHE='pdd-rpg-036';const ASSETS=['./','./index.html','./import.js','./game.js','./update.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'}))))));
 self.addEventListener('message',e=>{if(e.data==='SKIP_WAITING')e.waitUntil(self.skipWaiting())});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('pdd-rpg-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
